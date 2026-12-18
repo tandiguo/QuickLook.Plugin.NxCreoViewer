@@ -7,8 +7,9 @@
 
 本项目由一个 AI 编程助手在用户驱动下完成，性质是**把两个既有项目"接起来"**，不是自研 CAD 内核：
 
-- **显示层**（3D 视口、测量/剖切/质量/分析/导出界面、OpenCASCADE 的 WebAssembly 解析器）来自 [QuickLook.Plugin.StepViewer](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)（MIT，© Mostafa214）的前端资源。本项目**逐字节原样使用、不做任何修改**，界面上的所有差异都是宿主注入 CSS/JS 造成的，`Assets` 里的文件哈希与上游一致。
-  - 上游地址与署名：https://github.com/Mostafa214/QuickLook.Plugin.StepViewer ，MIT License，作者 Mostafa214。
+- **显示层**（3D 视口、测量/剖切/质量/分析/导出界面、OpenCASCADE 的 WebAssembly 解析器）来自 [QuickLook.Plugin.StepViewer](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)（MIT，© Mostafa Azimi / Mostafa214）**v3.0.2 的前端资源**。本项目在它基础上做了**中文本地化与少量默认显示调整**，属于 MIT 允许的衍生使用，不是逐字节原样：包内 `Assets` 43 个文件里，22 个带汉化/默认显示改动，3 个为本项目新增，几何解析、三角化与渲染管线没有重写。逐项清单见 `THIRD-PARTY-NOTICES.txt` 第 1 节。
+  - 上游地址与署名：https://github.com/Mostafa214/QuickLook.Plugin.StepViewer ，MIT License，作者 Mostafa Azimi（Mostafa214）。
+  - 汉化与上述改动部分由本项目完成，同样以 MIT 提供；上游原始部分的权利归上游作者。
 - **格式转换**来自开源项目 [cadmpeg](https://github.com/cadmpeg/cadmpeg)（Apache-2.0），以独立进程调用，不做反编译、不做代码抽取。
 - **宿主程序**为 [QuickLook](https://github.com/QL-Win/QuickLook)（GPL-3.0），本项目只是它的一个插件，不复制其代码。
 - **功能边界**：StepViewer 自己能浏览的 14 种后缀（`.step .stp .p21 .iges .igs .brep .sldprt .sldasm .stl .obj .ply .glb .gltf .3mf`）本插件**主动让出**，代码里硬排除；本插件只接管"StepViewer 不认识、cadmpeg 能转换"的 31 种原生格式。
@@ -35,10 +36,10 @@
 
 - 来源：https://github.com/Mostafa214/QuickLook.Plugin.StepViewer （作者 Mostafa214）的前端资源：`Assets\viewer.html`、`Assets\js`、`Assets\css`、OpenCASCADE 的 `occt-import-js.wasm`。
 - 许可：上游仓库为 **MIT License（© Mostafa214）**。MIT 允许再分发，条件是保留其版权声明与许可文本——本仓库把这份声明放在本节与 `README.md` 的来源声明中。
-- 本项目仍然**不把 `Assets\` 提交进 git**，原因是让仓库保持轻量（这些资源约 9.4 MB）并避免与上游版本脱钩，不是因为许可禁止：
+- 本项目仍然**不把 `Assets\` 提交进 git**，主要原因是让仓库保持轻量（这些资源约 9.4 MB），其次也避免与上游版本脱钩，不是因为许可禁止：
   - 构建前用 `pwsh -File .\scripts\prepare-assets.ps1` 从你本机已装的 StepViewer 复制，或直接从上游仓库取；
-  - 若要分发带 Assets 的成品包（`.qlplugin`），请在该包内附上 StepViewer 的 MIT 许可全文与作者署名。
-- 本插件的界面改动全部通过宿主注入 CSS/JS 完成，不修改 `Assets` 里的任何字节。
+  - 若要分发带 Assets 的成品包（`.qlplugin`），包内必须附 StepViewer 的 MIT 许可全文与作者署名，并如实说明其中含本项目的本地化改动（本项目发布的成品包已这样做，见 `THIRD-PARTY-NOTICES.txt`）。
+- 界面上的底部布局调整（右下角「更新转换器」入口、提示条与「?」重排、抽屉联动）通过宿主注入 CSS/JS 完成，不改 `Assets` 的样式表结构；中文本地化与默认显示调整则直接落在 `Assets` 文件里，两者不要混淆。
 
 ## 3. QuickLook
 
@@ -54,8 +55,8 @@
 
 ## 5. OpenCASCADE / occt-import-js
 
-- 前端 `Assets` 里的 `occt-import-js.wasm` 来自 occt-import-js（OpenCASCADE 的 WebAssembly 封装，LGPL-2.1 系）。
-- 它随 StepViewer 的 Assets 一起由本机准备，不由本项目分发。
+- 前端 `Assets` 里的 `occt-import-js.js` / `occt-import-js.wasm` 来自 [occt-import-js](https://github.com/kovacsv/occt-import-js)（OpenCASCADE 的 WebAssembly 封装），许可 **LGPL-2.1**；其内部为 [OpenCASCADE Technology](https://dev.opencascade.org/)（LGPL-2.1 + 例外条款）。
+- 本仓库不分发这两个文件（随 `Assets` 一起由本机准备）；本项目发布的成品包会随包带上 `tools\LGPL-2.1.txt` 与合规说明（可替换、未修改、源码地址），见 `THIRD-PARTY-NOTICES.txt` 第 3 节。
 
 ## 6. 图标
 
