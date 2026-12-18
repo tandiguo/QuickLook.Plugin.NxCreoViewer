@@ -24,14 +24,14 @@
 
 | 项目 | 地址 | 许可 |
 | --- | --- | --- |
-| QuickLook.Plugin.StepViewer（显示层前端资源） | https://github.com/Mostafa214/QuickLook.Plugin.StepViewer | MIT © Mostafa214 |
+| QuickLook.Plugin.StepViewer（显示层前端资源） | https://github.com/Mostafa214/QuickLook.Plugin.StepViewer | MIT © 2026 Mostafa Azimi（Mostafa214） |
 | cadmpeg（格式转换引擎） | https://github.com/cadmpeg/cadmpeg | Apache-2.0 |
 | QuickLook（宿主程序，非本项目所有） | https://github.com/QL-Win/QuickLook | GPL-3.0 |
 
 **本项目的定位（也是它唯一的功能边界）：**
 
 - StepViewer 能浏览的格式（`.step .stp .p21 .iges .igs .brep .sldprt .sldasm .stl .3mf .obj .ply .glb .gltf` 等）**一律不碰**，装在一起由 StepViewer 自己接单；
-- 本插件只接管 **StepViewer 认不出、但 cadmpeg 能转换**的 31 种原生格式（NX/UG、Creo、CATIA、Inventor、Fusion、Rhino、Parasolid、ACIS、JT……）；
+- 本插件只接管 **StepViewer 认不出、但 cadmpeg 能转换**的 31 种原生格式（NX/UG、Creo、CATIA、SolidEdge、Inventor、Fusion、Rhino、Parasolid、ACIS、FreeCAD、USD……）；
 - 转换完的 STEP 走的是**与 StepViewer 同一套前端显示**：同一套 `Assets\` 结构、同一套面板与抽屉、同一套快捷键和鼠标手势。
 
 **一句话说清和原版的关系：这是 StepViewer 的中文汉化版。**
@@ -96,14 +96,15 @@ QuickLook 本身默认只处理图片、Office、压缩包这类常见文件；`
 
 ## 安装
 
-### 方式 A：拿到打好的 `.qlplugin` 包
+### 方式 A：直接下成品包（最省事）
 
-把 `QuickLook.Plugin.NxCreoViewer.qlplugin` 放到资源管理器里按空格 → 点「安装」→ 重启 QuickLook。
+到 [**Releases**](https://github.com/tandiguo/QuickLook.Plugin.NxCreoViewer/releases/latest) 下载最新一版的 `QuickLook.Plugin.NxCreoViewer_v*.qlplugin`（约 101 MB，单文件，不用合并），放到资源管理器里按空格 → 点「安装」→ 重启 QuickLook。
+
 （QuickLook 4.x 的内置安装器会读包里的 `QuickLook.Plugin.Metadata.config`：`/Metadata/Namespace` 必须以 `QuickLook.Plugin.` 开头、`/Metadata/Version` 必须有值，否则会报 `Invalid plugin, Version not defined`。）
 
-**注意**：本仓库**不发布**带资源的成品包，原因见下面的「许可与第三方资源」。
+成品包里已经带了 `THIRD-PARTY-NOTICES.txt`、`tools\cadmpeg-LICENSE.txt`、`tools\LGPL-2.1.txt` 三份许可文件，转发给别人时别只挑 `.dll` 发。
 
-### 方式 B：自己构建（推荐，也是本仓库的正经用法）
+### 方式 B：自己构建（想改源码时用）
 
 需要：Windows 10/11、.NET Framework 4.x（Win10 自带 `csc.exe`）、已安装 QuickLook、已安装 `QuickLook.Plugin.StepViewer` 3.x（提供前端资源）。
 
@@ -115,7 +116,7 @@ pwsh -File .\scripts\prepare-lib.ps1        # 取 WebView2 SDK + System.* 依赖
 pwsh -File .\scripts\prepare-assets.ps1     # 从本机已装的 StepViewer 复制 Assets（约 9.5 MB）
 pwsh -File .\scripts\fetch-cadmpeg.ps1      # 从 cadmpeg 官方 Release 下载引擎并校验 sha256
 pwsh -File .\build.ps1                      # 编译 QuickLook.Plugin.NxCreoViewer.dll（87 KB）
-pwsh -File .\scripts\package.ps1            # 产出 dist\QuickLook.Plugin.NxCreoViewer_v2.7.3.qlplugin
+pwsh -File .\scripts\package.ps1            # 产出 dist\QuickLook.Plugin.NxCreoViewer_v<版本号>.qlplugin
 ```
 
 > 仓库里**不带任何二进制**（`lib\`、`Assets\`、`tools\` 都在 `.gitignore` 里），全部由上面三个脚本按需准备；`prepare-lib.ps1` 会从你本机已装的 StepViewer 或 NuGet 缓存里取 DLL，取齐 12 个后 `build.ps1` 即可编译通过。
@@ -171,11 +172,13 @@ Assets\  tools\  runtimes\  lib\   构建时准备，不进 git
 
 ## 许可与第三方资源
 
-自有代码 MIT，见 `LICENSE`。三个外部依赖各自适用自己的许可，详见 `NOTICE.md`：
+自有代码 MIT，见 `LICENSE`。上游依赖各自适用自己的许可，完整清单与许可全文见 `NOTICE.md` 与包内 `THIRD-PARTY-NOTICES.txt`：
 
-- **cadmpeg**（Apache-2.0）：转换引擎，脚本现下现用，`cadmpeg.exe` 不进仓库。
-- **QuickLook.Plugin.StepViewer 的 Assets**（MIT，© Mostafa214）：上游允许再分发，但须保留其版权声明与许可文本。本仓库出于体积与版本跟随的考虑不含 `Assets\`，构建时用 `prepare-assets.ps1` 从你本机已装的 StepViewer 复制；若你要发布带 Assets 的成品包，请在包内附上它的 MIT 声明与作者署名。
-- **QuickLook**（GPL-3.0）：宿主程序，运行时引用其 `QuickLook.Common.dll`，不包含其源码。
+- **cadmpeg**（Apache-2.0）：转换引擎，脚本现下现用，`cadmpeg.exe` 不进仓库；随包分发时带 `tools\cadmpeg-LICENSE.txt`。
+- **QuickLook.Plugin.StepViewer 的 Assets**（MIT，© 2026 Mostafa Azimi / Mostafa214，基线 v3.0.2）：MIT 允许修改与再分发，但须保留版权声明与许可全文。本仓库出于体积与版本跟随的考虑不含 `Assets\`，构建时用 `prepare-assets.ps1` 从你本机已装的 StepViewer 复制；本仓库发布的成品包内已附声明，并如实写明其中含本项目的本地化改动。
+- **OpenCASCADE / occt-import-js**（LGPL-2.1）：`Assets\occt-import-js.wasm/.js`，未修改、以独立文件加载，可直接用自编译版本替换；随包分发时带 `tools\LGPL-2.1.txt`。
+- **three.js / three-mesh-bvh**（MIT）：`Assets\three.min.js`、`Assets\js\vendor\*`，文件头保留原始版权声明。
+- **QuickLook**（GPL-3.0）：宿主程序，插件以独立程序集加载、走公开插件接口；若连同 QuickLook 整体再分发，按 GPL-3.0 处理（本项目 MIT 与其兼容）。
 
 ## 变更记录
 
