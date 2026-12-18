@@ -31,7 +31,7 @@
 **本项目的定位（也是它唯一的功能边界）：**
 
 - StepViewer 能浏览的格式（`.step .stp .p21 .iges .igs .brep .sldprt .sldasm .stl .3mf .obj .ply .glb .gltf` 等）**一律不碰**，装在一起由 StepViewer 自己接单；
-- 本插件只接管 **StepViewer 认不出、但 cadmpeg 能转换**的 31 种原生格式（NX/UG、Creo、CATIA、SolidEdge、Inventor、Fusion、Rhino、Parasolid、ACIS、FreeCAD、USD……）；
+- 本插件只接管 **StepViewer 认不出、但 cadmpeg 能转换**的 31 种原生格式（NX/UG、Creo、CATIA、SolidEdge、Inventor、Fusion、Rhino、Parasolid、ACIS、FreeCAD、USD……），完整后缀清单就在 `src\FormatCatalog.cs` 的 `NativeExtensions` 里；
 - 转换完的 STEP 走的是**与 StepViewer 同一套前端显示**：同一套 `Assets\` 结构、同一套面板与抽屉、同一套快捷键和鼠标手势。
 
 **一句话说清和原版的关系：这是 StepViewer 的中文汉化版。**
