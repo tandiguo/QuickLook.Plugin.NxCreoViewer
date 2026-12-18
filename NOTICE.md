@@ -21,7 +21,7 @@
 
 | 项目 | 地址 | 许可 |
 | --- | --- | --- |
-| QuickLook.Plugin.StepViewer | https://github.com/Mostafa214/QuickLook.Plugin.StepViewer | MIT © Mostafa214 |
+| QuickLook.Plugin.StepViewer | https://github.com/Mostafa214/QuickLook.Plugin.StepViewer | MIT © 2026 Mostafa Azimi（Mostafa214） |
 | cadmpeg | https://github.com/cadmpeg/cadmpeg | Apache-2.0 |
 
 ## 1. cadmpeg —— CAD 格式转换引擎
@@ -35,7 +35,7 @@
 ## 2. QuickLook.Plugin.StepViewer 的前端资源（Assets）
 
 - 来源：https://github.com/Mostafa214/QuickLook.Plugin.StepViewer （作者 Mostafa214）的前端资源：`Assets\viewer.html`、`Assets\js`、`Assets\css`、OpenCASCADE 的 `occt-import-js.wasm`。
-- 许可：上游仓库为 **MIT License（© Mostafa214）**。MIT 允许再分发，条件是保留其版权声明与许可文本——本仓库把这份声明放在本节与 `README.md` 的来源声明中。
+- 许可：上游仓库为 **MIT License（© 2026 Mostafa Azimi / Mostafa214）**。MIT 允许修改与再分发，条件是保留其版权声明与许可文本——本仓库把这份声明放在本节与 `README.md` 的来源声明中。
 - 本项目仍然**不把 `Assets\` 提交进 git**，主要原因是让仓库保持轻量（这些资源约 9.4 MB），其次也避免与上游版本脱钩，不是因为许可禁止：
   - 构建前用 `pwsh -File .\scripts\prepare-assets.ps1` 从你本机已装的 StepViewer 复制，或直接从上游仓库取；
   - 若要分发带 Assets 的成品包（`.qlplugin`），包内必须附 StepViewer 的 MIT 许可全文与作者署名，并如实说明其中含本项目的本地化改动（本项目发布的成品包已这样做，见 `THIRD-PARTY-NOTICES.txt`）。
