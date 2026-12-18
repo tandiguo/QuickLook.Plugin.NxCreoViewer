@@ -77,7 +77,7 @@
 
 ## v2.0.0 — 不再逐项复刻，直接复用原版前端
 
-- 显示层整套换成 StepViewer 3.0.2 的 `Assets`（43 个文件、逐字节一致），本项目的界面调整全部改为宿主注入 CSS/JS，不改 `Assets` 任何字节。
+- 显示层整套换成 StepViewer 3.0.2 的 `Assets`（43 个文件），本项目的界面调整全部改为宿主注入 CSS/JS。（原文此处写作"逐字节一致、不改任何字节"，与事实不符，已在 v2.7.5 更正为"衍生物 + 22 个文件带汉化与默认显示改动"。）
 - 宿主按原版协议驱动页面：`VIEWPORT_READY` → `LOAD_MODEL/LOAD_URL` → 页面 OCCT/wasm 出图 → `LOADED`。
 - 数据目录完全独立（`%LOCALAPPDATA%\QuickLook.Plugin.NxCreoViewer\`），与原版缓存/数据库/WebView2 profile 互不可见，可与原版共存。
 
