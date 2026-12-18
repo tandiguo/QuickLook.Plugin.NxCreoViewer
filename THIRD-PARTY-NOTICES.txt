@@ -1,0 +1,79 @@
+QuickLook.Plugin.NxCreoViewer —— 第三方组件与资源声明
+=========================================================
+
+本安装包里除了本项目的自有代码（MIT，见插件目录内的说明与仓库 LICENSE），还打包了下列第三方内容。
+它们各自适用自己的许可证，著作权归各自作者所有；本项目不对其主张任何权利。
+
+---------------------------------------------------------
+1. QuickLook.Plugin.StepViewer 的前端资源（Assets\）
+---------------------------------------------------------
+来源：https://github.com/Mostafa214/QuickLook.Plugin.StepViewer
+作者：Mostafa214
+许可：MIT License
+
+本插件原样使用其前端资源（viewer.html、js、css 与 OpenCASCADE 的 WebAssembly 解析器），
+未修改其中任何字节；本插件的界面差异全部由宿主注入 CSS/JS 实现。
+
+以下为其 MIT 许可全文：
+
+MIT License
+
+Copyright (c) Mostafa214
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------
+2. cadmpeg —— CAD 格式转换引擎（tools\cadmpeg.exe）
+---------------------------------------------------------
+来源：https://github.com/cadmpeg/cadmpeg
+许可：Apache License 2.0（全文见包内 tools\cadmpeg-LICENSE.txt）
+用途：把 NX/UG、Creo、CATIA、SolidWorks、Inventor 等原生 CAD 文件转换为 STEP。
+说明：以独立进程调用，未修改其二进制，未做反编译或代码抽取。
+
+---------------------------------------------------------
+3. OpenCASCADE / occt-import-js（Assets\occt-import-js.wasm、occt-import-js.js）
+---------------------------------------------------------
+来源：OpenCASCADE Technology 的 WebAssembly 封装 occt-import-js
+许可：LGPL-2.1（OpenCASCADE Technology 采用 LGPL 2.1 附加例外条款）
+说明：随上述 StepViewer 资源一同提供，用于解析 STEP 几何；本项目只调用、不修改。
+
+---------------------------------------------------------
+4. three.js 及 Loader 生态（Assets\three.min.js、Assets\js\vendor\*）
+---------------------------------------------------------
+来源：https://github.com/mrdoob/three.js 及其 examples（GLTFLoader、OBJLoader、STLLoader、
+      PLYLoader、3MFLoader、fflate、three-mesh-bvh 等）
+许可：MIT License（各文件头部保留其原始版权声明）
+
+---------------------------------------------------------
+5. QuickLook 宿主与 Microsoft 运行时
+---------------------------------------------------------
+QuickLook：https://github.com/QL-Win/QuickLook ，GPL-3.0。本插件只是它的插件，
+            运行时引用其 QuickLook.Common.dll，不包含、不链接其源码。
+Microsoft.Web.WebView2 与 System.* 依赖：微软可再分发运行时组件，按微软许可条款随应用分发。
+
+---------------------------------------------------------
+6. 本项目自有部分
+---------------------------------------------------------
+QuickLook.Plugin.NxCreoViewer 的胶水代码（插件生命周期与格式分派、WebView2 宿主与页面通信、
+转换调度与两级缓存、转换器在线更新、界面注入脚本）以 MIT 许可发布，
+见 https://github.com/tandiguo/QuickLook.Plugin.NxCreoViewer 。
+
+本插件为 AI 辅助完成的“融合”项目，非官方产物，与 QuickLook、Siemens、PTC、Dassault、
+Autodesk 等公司均无隶属或背书关系。若任一上游作者认为使用方式不妥，请在仓库开 issue，
+本项目会立即移除相关引用与产物。
