@@ -2,6 +2,13 @@
 
 版本号的规则很简单：`v1.x` 是"照着 StepViewer 3.02 一点一点复刻"的阶段，`v2.x` 是"直接复用原版前端、只做宿主与提速"的阶段。
 
+## v2.7.5 — 许可与声明修订（合规复查）
+
+- 复查上游许可后修正了此前两处**不准确**的表述：包内 `Assets` 并非逐字节原样，而是基于 StepViewer v3.0.2 的衍生物——43 个文件里 22 个带中文本地化与默认显示调整、3 个为本项目新增（`js/buttonClickHint.js`、`js/hostMessageZh.js`、`plugin-icon.png`），几何解析与渲染管线未重写。README、NOTICE.md、THIRD-PARTY-NOTICES.txt 全部改成这一口径。
+- `THIRD-PARTY-NOTICES.txt` 重写：StepViewer 的 MIT 版权行按上游原文更正为 `Copyright (c) 2026 Mostafa Azimi (Mostafa214)`；新增 three.js / three-mesh-bvh 的 MIT 署名；QuickLook（GPL-3.0）的关系描述改成"独立程序集 + 公开插件接口"，并说明与 GPL-3.0 整体分发时的处理方式。
+- 补齐 LGPL 合规：包内新增 `tools\LGPL-2.1.txt`（LGPL-2.1 全文），并写明 `occt-import-js.wasm/.js` 未修改、以独立文件加载、可直接用自编译版本替换、附源码地址。
+- 版本号升到 2.7.5，重新打包并对公开发布包替换成这一版。
+
 ## v2.7.4 — 首发公开包：包内补第三方许可声明
 
 - 新增 `THIRD-PARTY-NOTICES.txt` 并打进 `.qlplugin`：逐项写明 StepViewer 前端资源（MIT，附许可全文）、cadmpeg（Apache-2.0）、occt-import-js（LGPL-2.1）、three.js 生态（MIT）、QuickLook（GPL-3.0）与微软运行时组件，便于对外公开发布。
