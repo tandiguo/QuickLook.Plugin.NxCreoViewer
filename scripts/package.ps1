@@ -36,6 +36,9 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item $dll $stage -Force
 Copy-Item $meta $stage -Force
 Copy-Item (Join-Path $root 'icon.ico') $stage -Force -ErrorAction SilentlyContinue
+# 第三方许可声明随包分发：StepViewer(MIT)、cadmpeg(Apache-2.0)、occt-import-js(LGPL)、three.js(MIT) 等
+$notices = Join-Path $root 'THIRD-PARTY-NOTICES.txt'
+if (Test-Path $notices) { Copy-Item $notices $stage -Force }
 Get-ChildItem (Join-Path $root 'lib') -File | Copy-Item -Destination $stage -Force
 Copy-Item (Join-Path $root 'Assets') (Join-Path $stage 'Assets') -Recurse -Force
 Copy-Item (Join-Path $root 'tools')  (Join-Path $stage 'tools')  -Recurse -Force
@@ -54,4 +57,4 @@ $z.Dispose()
 
 Write-Host ("已生成：" + $out)
 Write-Host ("{0} MB，{1} 条目，MD5 {2}" -f [math]::Round((Get-Item $out).Length / 1MB, 1), $count, (Get-FileHash $out -Algorithm MD5).Hash)
-Write-Host "提醒：这个包内含 StepViewer 的 Assets 与 cadmpeg.exe，仅限本机自用，不要公开分发。"
+Write-Host "提示：包内含 StepViewer 的 Assets（MIT © Mostafa214）与 cadmpeg（Apache-2.0），对外分发时务必同时带上包内的 THIRD-PARTY-NOTICES.txt 与 tools\cadmpeg-LICENSE.txt。"
