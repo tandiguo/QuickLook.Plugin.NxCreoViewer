@@ -17,7 +17,7 @@
 
 | 组成 | 来自 | 本项目做了什么 |
 | --- | --- | --- |
-| 3D 显示层（`viewer.html` + js + css + OpenCASCADE 的 wasm） | [**QuickLook.Plugin.StepViewer**](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)（MIT，作者 Mostafa214）的前端资源 | **不修改一个字节**，仅在运行时加载；界面差异全部靠宿主注入 CSS/JS 实现 |
+| 3D 显示层（`viewer.html` + js + css + OpenCASCADE 的 wasm） | [**QuickLook.Plugin.StepViewer**](https://github.com/Mostafa214/QuickLook.Plugin.StepViewer)（MIT，作者 Mostafa Azimi / Mostafa214）v3.0.2 的前端资源 | 在其基础上做**中文本地化与少量默认显示调整**（属于 MIT 允许的衍生使用，改动清单见 `THIRD-PARTY-NOTICES.txt` 第 1 节），渲染与解析管线没有重写 |
 | 格式转换引擎 `cadmpeg.exe` | 开源项目 [**cadmpeg**](https://github.com/cadmpeg/cadmpeg)（Apache-2.0） | 以子进程方式调用，通过脚本从官方 Release 下载，仓库不存放 |
 
 **两个上游项目的地址：**
@@ -32,15 +32,16 @@
 
 - StepViewer 能浏览的格式（`.step .stp .p21 .iges .igs .brep .sldprt .sldasm .stl .3mf .obj .ply .glb .gltf` 等）**一律不碰**，装在一起由 StepViewer 自己接单；
 - 本插件只接管 **StepViewer 认不出、但 cadmpeg 能转换**的 31 种原生格式（NX/UG、Creo、CATIA、Inventor、Fusion、Rhino、Parasolid、ACIS、JT……）；
-- 转换完的 STEP 走的是**与 StepViewer 同一套前端显示**：同一份 `Assets\`（43 个文件逐字节未改）、同一套面板与抽屉、同一套快捷键和鼠标手势。
+- 转换完的 STEP 走的是**与 StepViewer 同一套前端显示**：同一套 `Assets\` 结构、同一套面板与抽屉、同一套快捷键和鼠标手势。
 
 **一句话说清和原版的关系：这是 StepViewer 的中文汉化版。**
 
-- 显示层（3D 视口、模型树、测量/剖切/质量/分析/导出六个抽屉）的**功能、逻辑和源码都是 StepViewer 原样**，`Assets` 里一个字节都没有改；
-- 差别只是这版做了**中文汉化**，同时界面显示细节、操作习惯和底部布局有**稍微调整**——例如右下角多了「更新转换器 v0.7.8」入口，快捷键提示条与「?」的位置随之重排，抽屉展开时这一组跟着左移；
-- 这些调整全部由宿主在运行时注入 CSS/JS 完成，不修改上游前端资源。
+- 显示层（3D 视口、模型树、测量/剖切/质量/分析/导出六个抽屉）的**功能与渲染逻辑来自 StepViewer v3.0.2**，几何解析、三角化与渲染管线没有重写；
+- 它**不是逐字节原样**：包内 `Assets\` 有 22 个文件带中文汉化与少量默认显示调整（如默认关闭地面投影与背景网格、浅色主题白底、移除自动更新入口），另新增 3 个文件（`js/buttonClickHint.js`、`js/hostMessageZh.js`、`plugin-icon.png`）；逐项说明见 `THIRD-PARTY-NOTICES.txt` 第 1 节；
+- 汉化与上述改动由本项目完成，同样以 MIT 提供；上游原始部分的著作权归 Mostafa Azimi（Mostafa214），按 MIT 保留署名与许可全文；
+- 底部布局也有调整：右下角多了「更新转换器 v0.7.8」入口，快捷键提示条与「?」随之重排，抽屉展开时这一组跟着左移——这几处是宿主运行时注入 CSS/JS 实现的，没有改 `Assets` 的样式表结构。
 
-**本项目自己的产出**只有中间的"胶水层"：QuickLook 插件生命周期与 31 种后缀的分派、WebView2 宿主与页面通信协议、转换调度与两级缓存、转换器在线更新，以及中文汉化与底部布局的注入样式/脚本。
+**本项目自己的产出**只有中间的"胶水层"：QuickLook 插件生命周期与 31 种后缀的分派、WebView2 宿主与页面通信协议、转换调度与两级缓存、转换器在线更新，以及中文本地化改动与底部布局的注入样式/脚本。
 
 因此：
 
@@ -145,7 +146,7 @@ Assets\  tools\  runtimes\  lib\   构建时准备，不进 git
 
 ## 实现要点
 
-- **不碰第三方前端**：显示层直接用 StepViewer 3.x 的 `Assets`（43 个文件、逐字节一致），本项目的界面调整全部通过宿主向页面注入 CSS/JS 实现，不改 `Assets` 里的任何字节。这样上游升级界面时只需重新 `prepare-assets`。
+- **第三方前端只做汉化这一层改动**：显示层基于 StepViewer v3.0.2 的 `Assets`（43 个文件，其中 22 个带中文汉化与少量默认显示调整、3 个为新增文件，逐项见 `THIRD-PARTY-NOTICES.txt`），渲染与解析管线没有重写；界面上的底部布局调整走宿主注入 CSS/JS，不改 `Assets` 的样式表结构。上游升级界面时重新 `prepare-assets` 后，汉化改动需要按清单重新套一遍。
 - **两级缓存**：`缓存键 = 路径 + 大小 + 修改时间 + cadmpeg 版本`，命中直接复用 STEP；换个路径的同一份文件再走一次「头尾部分哈希」（SHA-1，只读首尾各若干 KB），避免对大文件做全量哈希。
 - **负结果也缓存**：解不出实体（比如只有面/空装配）的文件会落一个标记，下次直接给同样结论，不再白跑一遍 300 MB 的引擎。
 - **完全独立**：数据目录是 `%LOCALAPPDATA%\QuickLook.Plugin.NxCreoViewer\`（缓存、日志、`cache.db`、WebView2 profile 全在这里），与 StepViewer 的缓存/数据库互不可见，删目录即卸载干净。
