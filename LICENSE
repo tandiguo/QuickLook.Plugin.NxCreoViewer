@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 QuickLook.Plugin.NxCreoViewer contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+本许可证只覆盖本仓库里由本项目编写的代码与文档（src\、scripts\、build.ps1、README 等）。
+仓库中不含、发布时也不应包含下列第三方内容，它们各自适用自己的许可：
+
+- cadmpeg（Apache-2.0）—— 转换引擎，需自行下载，见 scripts\fetch-cadmpeg.ps1
+- QuickLook（GPL-3.0）—— 宿主程序，仅在运行时引用其 QuickLook.Common.dll
+- Microsoft.Web.WebView2 与相关 System.* 依赖 —— 微软可再分发运行时组件
+- QuickLook.Plugin.StepViewer 的前端资源（MIT，© Mostafa214，https://github.com/Mostafa214/QuickLook.Plugin.StepViewer ）—— 本项目自身不附，构建时由 scripts\prepare-assets.ps1 从本机已装插件或上游仓库准备；若再分发含该资源的成品包，须保留其 MIT 声明
+
+详见 NOTICE.md。

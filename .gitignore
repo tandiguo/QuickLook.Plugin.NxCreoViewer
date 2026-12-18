@@ -1,0 +1,29 @@
+# 构建产物：不进仓库
+QuickLook.Plugin.NxCreoViewer.dll
+QuickLook.Plugin.NxCreoViewer.pdb
+dist/
+*.qlplugin
+*.zip
+
+# 运行期依赖：由脚本准备，不进仓库
+# （Assets 来自 StepViewer，cadmpeg 是 300 MB 的第三方二进制，均不在仓库里分发）
+Assets/
+tools/
+runtimes/
+
+# 编译引用与运行期 DLL：由 scripts\prepare-lib.ps1 从本机已装插件/NuGet 取
+lib/
+
+# 本机日志/测试样本
+*.log
+*.prt
+*.asm
+*.step
+*.stp
+
+# 编辑器与系统杂物
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
